@@ -1,63 +1,92 @@
-# MajdataPlay
+# MajdataPlay Android — USB Controller & External Display
 
-![license GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
-![GitHub Release](https://img.shields.io/github/v/release/LingFeng-bbben/MajdataPlay)
-![Discord](https://badgen.net/discord/online-members/AcWgZN7j6K)
-![Unity](https://img.shields.io/badge/Unity-6000.3.17f1-7e7e7e)
+## Overview
 
-> [!NOTE]
-> This software has no affair with the `big S four letter` company, please support the arcade whenever you can.
+This repository is a fork of [TeamMajdata/MajdataPlay](https://github.com/TeamMajdata/MajdataPlay) that lets you **play on Android with a USB controller and an external display**.
 
-A Simai Player.
+- Based on the upstream `dev` branch (**v2.1.4**).
+- The same changes are proposed upstream as [PR #331](https://github.com/TeamMajdata/MajdataPlay/pull/331).
+- The feature is **off by default**. Until you turn it on in the settings, the game behaves exactly like stock MajdataPlay.
 
-This project is based on [@LeZi9916](https://github.com/LeZi9916) 's DJAuto branch for [MajdataView](https://github.com/LingFeng-bbben/MajdataView).
+Features:
 
-Simai is a maimai chart discription language developed by [Celeca](https://twitter.com/formiku39854)
+- **USB controller support**: uses the buttons, touch panel and LEDs of a controller connected through USB OTG. Controllers are recognized automatically.
+- **External display output**: shows the game on an HDMI / USB-C monitor (`90°` / `270°` rotation).
+- **Phone dashboard**: while you play on the external display, the phone shows the song cover, live stats and a note density graph. Includes a layout editor.
+- **Easy screen switching**: switch between the external display and the phone screen in one tap, with a fade transition.
 
-## Supported platforms
+## Supported Controllers
 
-- Windows
-- [Linux](https://docs.majdata.net/en/majdataplay/install#linux) (Partially Supported)
-- macOS
-- Android
-- iOS
+| Controller | Controller Type | USB ID (VID:PID) | Notes |
+| --- | --- | --- | --- |
+| onii-mai | `General` | `0CA3:0021` | SEGA serial touch + IO4 buttons + LED board |
+| mai_pico | `General` | `0CA3:0021` | SEGA serial touch + IO4 buttons + LED board |
+| Maimoller | `Dao` | `0E8F:1224` | Buttons and sensors in a single HID report |
 
-> [!Note]
-> On macOS, only the DAO device is tested and fully supported. Other devices are untested.
+## Download & Installation
 
-## Installation
+1. Download the latest APK from the [Releases page](https://github.com/kyarameru0/MajdataPlay-android/releases).
+2. Pick the APK for your device:
 
-See the [installation guide](https://docs.majdata.net/en/majdataplay/install) for stable and nightly builds, supported platforms and setup instructions.
+   | File | Device |
+   | --- | --- |
+   | `MajdataPlay.arm64-v8a.apk` | **Most modern Android devices (64-bit).** If you are not sure, use this one. |
+   | `MajdataPlay.armeabi-v7a.apk` | Older 32-bit ARM devices |
 
-## Documentation
+3. Install the APK. On first install you may need to allow "Install unknown apps".
+4. For chart data and general usage, see the [MajdataPlay documentation](https://docs.majdata.net).
 
-The [Majdata documentation](https://docs.majdata.net) covers installation, configuration, charts, skins, recording, online services, judgment details and development guides.
+## How to Use
 
-## Development
+1. In the game, open **Settings → IO** and turn **USB Controller** **ON**.
+2. Connect the controller with a USB OTG adapter (or hub) and tap **Allow** on the USB permission prompt.
+3. *(Optional)* Adjust if needed:
+   - **Controller Type**: the default `Auto` recognizes the controller automatically. You can also lock it to one type (`General` / `Dao`).
+   - **Controller Input Mode**: choose `IO4` / `Key1` (1P keyboard) / `Key2` (2P keyboard) to match the mode set on the controller.
+4. *(Optional)* To play on an external monitor:
+   1. Connect an HDMI / USB-C display.
+   2. Turn **External Display Output** **ON**.
+   3. Choose the **External Display Rotation** (`90°` / `270°`) that matches your monitor.
+5. While you play on the external display, the phone shows the **dashboard**.
+   - Tap **Show game on phone** on the dashboard to bring the game to the phone screen.
+   - Tap the **floating button** on the phone screen to switch back to the external display.
 
-MajdataPlay is a Unity project. Do not open or build it with dotnet, Visual Studio solution files, or other .NET build tools. See the [build guide](https://docs.majdata.net/en/majdataplay/development/build) for the required Unity version, Git submodules and platform build steps.
+> **Maimoller note:** After plugging in the controller, wait briefly until the USB permission popup appears and allow it for the controller to connect properly.
 
-## Releases
+## Android IO Settings
 
-[Stable](https://github.com/TeamMajdata/MajdataPlay_Build) | [Nightly](https://github.com/LingFeng-bbben/MajdataPlay/releases/tag/nightly)
+| Setting | Options (**Default**) | Description |
+| --- | --- | --- |
+| USB Controller | ON / **OFF** | Enables USB controller input, LEDs and external display output. The settings below are only shown while this is on. |
+| Controller Type | **Auto** / General / Dao | Recognizes the controller automatically, or locks it to one type. Applies immediately. |
+| Controller Input Mode | **IO4** / Key1 / Key2 | Where the buttons are read from (IO4 board, 1P keyboard or 2P keyboard). Applies immediately. |
+| External Display Output | ON / **OFF** | Shows the game on the external display and the dashboard on the phone. |
+| External Display Rotation | **90°** / 270° | The rotation of the game on the external display. |
 
-## Reporting Problems
+## Verified Hardware
 
-Feel free if you wanna participate in coding or testing!!
+| Device | Controller / Feature | Result |
+| --- | --- | --- |
+| Xiaomi 17 Pro Max | onii-mai | Working (buttons, touch, ring LEDs, cabinet LEDs) |
+| Xiaomi 17 Pro Max | mai_pico | Working (buttons, touch, ring LEDs) |
+| Redmi Kpad2 (30 fps) | Maimoller | Working (buttons, touch, 8 ring RGB LEDs, white body cabinet LED) |
+| Xiaomi 17 Pro Max, Redmi Kpad2 | External display switching | Smooth phone ↔ external display switching (no frozen frame on return, fade transition, floating button) |
 
-Please report problems to [issues page](https://github.com/LingFeng-bbben/MajdataPlay/issues).
+Other device and controller combinations have not been tested yet. If something does not work, please open an [issue](https://github.com/kyarameru0/MajdataPlay-android/issues) with your device and controller.
 
-The log files should be in `Logs/`
+## Adding a New Controller
 
-## References
+No Java changes are needed: all controller-specific logic lives in C#.
 
-- [istareatscreens/MychIO](https://github.com/istareatscreens/MychIO)
-  - Special thanks to istareatscreens for the early I/O solution for this project!
-- [Cysharp/UniTask](https://github.com/Cysharp/UniTask)
-- [Cysharp/ZString](https://github.com/Cysharp/ZString)
-- [IntergatedCircuits/HidSharp](https://github.com/IntergatedCircuits/HidSharp)
-- [ManagedBass/ManagedBass](https://github.com/ManagedBass/ManagedBass)
-- [un4seen/bass](https://www.un4seen.com/)
-- [mono/SkiaSharp](https://github.com/mono/SkiaSharp)
-- [ammariqais/SkiaForUnity](https://github.com/ammariqais/SkiaForUnity)
-- [videolan/vlc-unity](https://github.com/videolan/vlc-unity)
+1. Add a profile (`IAndroidUsbControllerProfile`) and a factory (`IAndroidUsbControllerProfileFactory`) under `Assets/Scripts/IO/Devices/<YourDevice>/`. The profile finds the controller by VID/PID and interfaces.
+2. Register the factory with `[assembly: AndroidUsbProfile(typeof(MyControllerProfileFactory), 300)]`. Lower numbers are matched first (General = 100, Dao = 200). Mark the factory with `[UnityEngine.Scripting.Preserve]` so IL2CPP does not strip it.
+3. In the binding the profile returns (`AndroidUsbControllerBinding`), list the HID/CDC interfaces to open in `CreateOpenPlan()`, and implement report decoding and LED frame encoding in `CreateDriver()` (`IAndroidUsbDriver`).
+4. *(Optional)* Add the decimal VID/PID to `Assets/Plugins/Android/AndroidControllerDashboard.androidlib/src/main/res/xml/device_filter.xml` so Android offers to open the app when the controller is plugged in.
+
+Examples: `Assets/Scripts/IO/Devices/Dao/DaoAndroidUsbProfile.cs` (HID) and `Assets/Scripts/IO/Devices/General/GeneralAndroidUsbProfile.cs` (composite HID + CDC).
+
+## Credits & License
+
+- Original project: [TeamMajdata/MajdataPlay](https://github.com/TeamMajdata/MajdataPlay). Thanks to the MajdataPlay developers and contributors.
+- This fork is licensed under the same **[GNU GPL v3.0](LICENSE)** as the original.
+- maimai is a trademark of SEGA. This project is not affiliated with SEGA or any controller maker.
