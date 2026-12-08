@@ -19,8 +19,8 @@ Features:
 
 | Controller | Controller Type | USB ID (VID:PID) | Notes |
 | --- | --- | --- | --- |
-| onii-mai | `General` | `0CA3:0021` | SEGA serial touch + IO4 buttons + LED board |
-| mai_pico | `General` | `0CA3:0021` | SEGA serial touch + IO4 buttons + LED board |
+| onii-mai | `General` | `0CA3:0021` | Serial touch + IO4 buttons + LED board |
+| mai_pico | `General` | `0CA3:0021` | Serial touch + IO4 buttons + LED board |
 | Maimoller | `Dao` | `0E8F:1224` | Buttons and sensors in a single HID report |
 
 ## Download & Installation
@@ -89,4 +89,4 @@ Examples: `Assets/Scripts/IO/Devices/Dao/DaoAndroidUsbProfile.cs` (HID) and `Ass
 
 - Original project: [TeamMajdata/MajdataPlay](https://github.com/TeamMajdata/MajdataPlay). Thanks to the MajdataPlay developers and contributors.
 - This fork is licensed under the same **[GNU GPL v3.0](LICENSE)** as the original.
-- maimai is a trademark of SEGA. This project is not affiliated with SEGA or any controller maker.
+- This project is not affiliated with any game publisher or controller maker.
