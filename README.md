@@ -19,8 +19,8 @@ Features:
 
 | Controller | Controller Type | USB ID (VID:PID) | Notes |
 | --- | --- | --- | --- |
-| onii-mai | `General` | `0CA3:0021` | Serial touch + IO4 buttons + LED board |
-| mai_pico | `General` | `0CA3:0021` | Serial touch + IO4 buttons + LED board |
+| onii-mai | `Rosen` | `0CA3:0021` | Serial touch + IO4 buttons + LED board |
+| mai_pico | `Rosen` | `0CA3:0021` | Serial touch + IO4 buttons + LED board |
 | Maimoller | `Dao` | `0E8F:1224` | Buttons and sensors in a single HID report |
 
 ## Download & Installation
@@ -41,7 +41,7 @@ Features:
 1. In the game, open **Settings → IO** and turn **USB Controller** **ON**.
 2. Connect the controller with a USB OTG adapter (or hub) and tap **Allow** on the USB permission prompt.
 3. *(Optional)* Adjust if needed:
-   - **Controller Type**: the default `Auto` recognizes the controller automatically. You can also lock it to one type (`General` / `Dao`).
+   - **Controller Type**: the default `Auto` recognizes the controller automatically. You can also lock it to one type (`Rosen` / `Dao`).
    - **Controller Input Mode**: choose `IO4` / `Key1` (1P keyboard) / `Key2` (2P keyboard) to match the mode set on the controller.
 4. *(Optional)* To play on an external monitor:
    1. Connect an HDMI / USB-C display.
@@ -58,7 +58,7 @@ Features:
 | Setting | Options (**Default**) | Description |
 | --- | --- | --- |
 | USB Controller | ON / **OFF** | Enables USB controller input, LEDs and external display output. The settings below are only shown while this is on. |
-| Controller Type | **Auto** / General / Dao | Recognizes the controller automatically, or locks it to one type. Applies immediately. |
+| Controller Type | **Auto** / Rosen / Dao | Recognizes the controller automatically, or locks it to one type. Applies immediately. |
 | Controller Input Mode | **IO4** / Key1 / Key2 | Where the buttons are read from (IO4 board, 1P keyboard or 2P keyboard). Applies immediately. |
 | External Display Output | ON / **OFF** | Shows the game on the external display and the dashboard on the phone. |
 | External Display Rotation | **90°** / 270° | The rotation of the game on the external display. |
@@ -79,11 +79,11 @@ Other device and controller combinations have not been tested yet. If something 
 No Java changes are needed: all controller-specific logic lives in C#.
 
 1. Add a profile (`IAndroidUsbControllerProfile`) and a factory (`IAndroidUsbControllerProfileFactory`) under `Assets/Scripts/IO/Devices/<YourDevice>/`. The profile finds the controller by VID/PID and interfaces.
-2. Register the factory with `[assembly: AndroidUsbProfile(typeof(MyControllerProfileFactory), 300)]`. Lower numbers are matched first (General = 100, Dao = 200). Mark the factory with `[UnityEngine.Scripting.Preserve]` so IL2CPP does not strip it.
+2. Register the factory with `[assembly: AndroidUsbProfile(typeof(MyControllerProfileFactory), 300)]`. Lower numbers are matched first (Rosen = 100, Dao = 200). Mark the factory with `[UnityEngine.Scripting.Preserve]` so IL2CPP does not strip it.
 3. In the binding the profile returns (`AndroidUsbControllerBinding`), list the HID/CDC interfaces to open in `CreateOpenPlan()`, and implement report decoding and LED frame encoding in `CreateDriver()` (`IAndroidUsbDriver`).
 4. *(Optional)* Add the decimal VID/PID to `Assets/Plugins/Android/AndroidControllerDashboard.androidlib/src/main/res/xml/device_filter.xml` so Android offers to open the app when the controller is plugged in.
 
-Examples: `Assets/Scripts/IO/Devices/Dao/DaoAndroidUsbProfile.cs` (HID) and `Assets/Scripts/IO/Devices/General/GeneralAndroidUsbProfile.cs` (composite HID + CDC).
+Examples: `Assets/Scripts/IO/Devices/Dao/DaoAndroidUsbProfile.cs` (HID) and `Assets/Scripts/IO/Devices/Rosen/RosenAndroidUsbProfile.cs` (composite HID + CDC).
 
 ## Credits & License
 
