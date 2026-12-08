@@ -99,7 +99,7 @@ internal static class UsbFixtures
         };
     }
 
-    /// <summary>The recorded onii-mai controller: SEGA, "onii-mai controller", IO4-mode 3235:33.</summary>
+    /// <summary>The recorded onii-mai controller layout: "onii-mai controller", IO4-mode 3235:33.</summary>
     /// <param name="path">The device path.</param>
     /// <param name="permitted">Whether the permission is granted; the device strings are known only then.</param>
     /// <param name="names">Whether the interface strings are known.</param>
@@ -109,7 +109,7 @@ internal static class UsbFixtures
     internal static AndroidUsbDeviceDescriptor Oniimai(string path, bool permitted, bool names, long attachment = 1,
                                                        bool denied = false)
     {
-        return new AndroidUsbDeviceDescriptor(attachment, path, 3235, 33, permitted ? "SEGA" : null,
+        return new AndroidUsbDeviceDescriptor(attachment, path, 3235, 33, permitted ? "Rosen" : null,
             permitted ? "onii-mai controller" : null, permitted, denied, OniimaiInterfaces(names));
     }
 
@@ -276,8 +276,8 @@ internal sealed class DriverRig
     /// <returns>The rig.</returns>
     internal static DriverRig ArmedOniimai()
     {
-        var rig = new DriverRig(new GeneralAndroidUsbDriver(true, false));
-        rig.OpenChannels((GeneralAndroidUsbBinding.TouchSlot, 1), (GeneralAndroidUsbBinding.Io4Slot, 2));
+        var rig = new DriverRig(new RosenAndroidUsbDriver(true, false));
+        rig.OpenChannels((RosenAndroidUsbBinding.TouchSlot, 1), (RosenAndroidUsbBinding.Io4Slot, 2));
         rig.Apply(Open(), w => w.Add(AndroidUsbRecordKind.StreamData, 0, 1, 1, 0, OniimaiFixtures.TouchFrame(0))
             .Add(AndroidUsbRecordKind.HidReport, 1, 2, 1, 0, OniimaiFixtures.Io4Report(0, false)), Binding, 0);
         return rig;
@@ -302,7 +302,7 @@ internal sealed class DriverRig
     /// <param name="captureMs">The capture time, also the cutoff.</param>
     internal void Touch(long handle, long sensors, long captureMs)
     {
-        Apply(Open(), w => w.Add(AndroidUsbRecordKind.StreamData, GeneralAndroidUsbBinding.TouchSlot, handle, _sequence++,
+        Apply(Open(), w => w.Add(AndroidUsbRecordKind.StreamData, RosenAndroidUsbBinding.TouchSlot, handle, _sequence++,
             captureMs, OniimaiFixtures.TouchFrame(sensors)), Binding, captureMs);
     }
 
